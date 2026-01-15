@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Speller</title>
+<link rel="icon" type="image/png" href="https://dihad.github.io/Repeating-Decimal-Operations/web%20icon.jpeg" />
+
+<style>
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --accent: #f69f3b;
+    --accent-hover: #ff8800;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --success: #10b981;
+    --error: #ef4444;
+    --fontSize: 18px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.app {
+    width: 100%;
+    max-width: 800px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.input-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-row label {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.input-row input {
+    padding: 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    font-size: 18px;
+    font-family: 'Courier New', monospace;
+    transition: all 0.3s ease;
+}
+
+.input-row input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.btn-spell {
+    padding: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.btn-spell:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+}
+
+.controls-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.control-group h3 {
+    color: var(--accent);
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.toggle-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.toggle-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.toggle-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.toggle-item.active {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: var(--accent);
+}
+
+.toggle-item input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.toggle-item label {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.slider-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.slider-group label {
+    min-width: 80px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.slider-group input[type="range"] {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.slider-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 3px solid var(--card);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.slider-value {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.output-card {
+    padding: 24px;
+}
+
+.spelling-output {
+    font-family: 'Courier New', monospace;
+    font-size: var(--fontSize);
+    line-height: 1.8;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.spelling-result {
+    font-size: calc(var(--fontSize) * 1.2);
+    color: var(--success);
+    font-weight: 700;
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.spelling-result.bangla {
+    font-family: 'Arial', 'Siyam Rupali', 'Kalpurush', sans-serif;
+    font-size: calc(var(--fontSize) * 1.3);
+}
+
+.original-number {
+    color: var(--text-muted);
+    font-size: calc(var(--fontSize) * 0.9);
+    margin-bottom: 10px;
+    font-family: 'Courier New', monospace;
+}
+
+.info-card {
+    margin-top: 24px;
+    padding: 24px;
+}
+
+.info-card h3 {
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.info-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px;
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+}
+
+.info-item h4 {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.info-item p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.info-item p.bangla {
+    font-family: 'Arial', 'Siyam Rupali', 'Kalpurush', sans-serif;
+    font-size: 1.2rem;
+}
+
+.error-message {
+    color: var(--error);
+    text-align: center;
+    padding: 16px;
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: 10px;
+    border-left: 4px solid var(--error);
+    display: none;
+    margin-bottom: 16px;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    display: none;
+}
+
+.loading.spinning {
+    display: block;
+}
+
+.language-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.language-display span {
+    padding: 4px 8px;
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: 6px;
+    color: var(--accent);
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.spelling-output {
+    animation: fadeIn 0.5s ease;
+}
+
+@media (max-width: 640px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+    <div class="header">
+        <h1 id="appTitle">Number Speller</h1>
+        <p id="appSubtitle">Convert numbers to words in English and Bangla</p>
+    </div>
+
+    <div class="cards-container">
+        <div class="card input-card">
+            <div class="input-row">
+                <label id="numberInputLabel">Enter a number:</label>
+                <input type="text" id="numberInput" inputmode="numeric" placeholder="12345 or ১২৩৪৫" autocomplete="off">
+            </div>
+            <button class="btn-spell" onclick="spellNumber()" id="spellBtn">
+                Spell Number
+            </button>
+        </div>
+
+        <div class="card controls-card">
+            <div class="control-group">
+                <h3 id="languageOptions">Language</h3>
+                <div class="toggle-group">
+                    <div class="toggle-item active" onclick="setOutputLanguage('en')">
+                        <input type="radio" name="outputLanguage" id="langEnglish" checked>
+                        <label for="langEnglish">English</label>
+                    </div>
+                    <div class="toggle-item" onclick="setOutputLanguage('bn')">
+                        <input type="radio" name="outputLanguage" id="langBangla">
+                        <label for="langBangla">বাংলা (Bangla)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="slider-group">
+                    <label id="fontSizeLabel">Font Size:</label>
+                    <input type="range" id="fontSizeSlider" min="12" max="36" value="18" step="1" 
+                           oninput="updateFontSize(this.value)">
+                    <span class="slider-value" id="fontSizeValue">18</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card output-card">
+            <div class="error-message" id="errorMessage"></div>
+            <div class="loading" id="loadingSpinner">Processing...</div>
+            <div id="spellingResult" class="spelling-output">
+                <div style="text-align: center; color: var(--text-muted); padding: 40px;">
+                    Enter a number and click "Spell Number"
+                </div>
+            </div>
+        </div>
+
+        <div class="card info-card">
+            <h3 id="numberInfo">Number Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4 id="inputLabel">Input Number</h4>
+                    <p id="inputNumber">-</p>
+                </div>
+                <div class="info-item">
+                    <h4 id="englishLabel">English Digits</h4>
+                    <p id="englishDigits">-</p>
+                </div>
+                <div class="info-item">
+                    <h4 id="banglaLabel">Bangla Digits</h4>
+                    <p id="banglaDigits" class="bangla">-</p>
+                </div>
+                <div class="info-item">
+                    <h4 id="lengthLabel">Number Length</h4>
+                    <p id="numberLength">-</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Number Speller &copy; <span id="currentYear">2026</span> | Made by Dihad</p>
+        <p id="instructionText">Enter a number to see it spelled out in words</p>
+    </footer>
+</div>
+
+<script>
+// Language configuration
+const translations = {
+    en: {
+        appTitle: "Number Speller",
+        appSubtitle: "Convert numbers to words in English and Bangla",
+        numberInputLabel: "Enter a number:",
+        spellBtn: "Spell Number",
+        languageOptions: "Language",
+        numberInfo: "Number Information",
+        inputLabel: "Input Number",
+        englishLabel: "English Digits",
+        banglaLabel: "Bangla Digits",
+        lengthLabel: "Number Length",
+        instructionText: "Enter a number to see it spelled out in words",
+        currentLanguage: "English",
+        digits: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+        units: ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"],
+        teens: ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"],
+        tens: ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"],
+        scales: ["", "thousand", "million", "billion", "trillion", "quadrillion", "quintillion"]
+    },
+    bn: {
+        appTitle: "সংখ্যা বানানকারী",
+        appSubtitle: "ইংরেজি ও বাংলায় সংখ্যাকে কথায় রূপান্তর করুন",
+        numberInputLabel: "একটি সংখ্যা লিখুন:",
+        spellBtn: "সংখ্যা বানান করুন",
+        languageOptions: "ভাষা",
+        numberInfo: "সংখ্যার তথ্য",
+        inputLabel: "ইনপুট সংখ্যা",
+        englishLabel: "ইংরেজি অঙ্ক",
+        banglaLabel: "বাংলা অঙ্ক",
+        lengthLabel: "সংখ্যার দৈর্ঘ্য",
+        instructionText: "শব্দে লেখা দেখতে একটি সংখ্যা লিখুন",
+        currentLanguage: "বাংলা",
+        digits: ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"],
+        units: ["", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়"],
+        teens: ["দশ", "এগারো", "বারো", "তেরো", "চৌদ্দ", "পনেরো", "ষোল", "সতেরো", "আঠারো", "উনিশ"],
+        tens: ["", "", "বিশ", "ত্রিশ", "চল্লিশ", "পঞ্চাশ", "ষাট", "সত্তর", "আশি", "নব্বই"],
+        scales: ["", "হাজার", "লক্ষ", "কোটি", "শত কোটি", "হাজার কোটি", "লক্ষ কোটি", "কোটি কোটি"]
+    }
+};
+
+// Bangla number dictionary 1-99
+const banglaNumbers = {
+    0: "শূন্য",
+    1: "এক",
+    2: "দুই",
+    3: "তিন",
+    4: "চার",
+    5: "পাঁচ",
+    6: "ছয়",
+    7: "সাত",
+    8: "আট",
+    9: "নয়",
+    10: "দশ",
+    11: "এগারো",
+    12: "বারো",
+    13: "তেরো",
+    14: "চৌদ্দ",
+    15: "পনেরো",
+    16: "ষোল",
+    17: "সতেরো",
+    18: "আঠারো",
+    19: "উনিশ",
+    20: "বিশ",
+    21: "একুশ",
+    22: "বাইশ",
+    23: "তেইশ",
+    24: "চব্বিশ",
+    25: "পঁচিশ",
+    26: "ছাব্বিশ",
+    27: "সাতাশ",
+    28: "আঠাশ",
+    29: "ঊনত্রিশ",
+    30: "ত্রিশ",
+    31: "একত্রিশ",
+    32: "বত্রিশ",
+    33: "তেত্রিশ",
+    34: "চৌত্রিশ",
+    35: "পঁয়ত্রিশ",
+    36: "ছত্রিশ",
+    37: "সাঁইত্রিশ",
+    38: "আটত্রিশ",
+    39: "ঊনচল্লিশ",
+    40: "চল্লিশ",
+    41: "একচল্লিশ",
+    42: "বিয়াল্লিশ",
+    43: "তেতাল্লিশ",
+    44: "চুয়াল্লিশ",
+    45: "পঁয়তাল্লিশ",
+    46: "ছিয়াল্লিশ",
+    47: "সাতচল্লিশ",
+    48: "আটচল্লিশ",
+    49: "ঊনপঞ্চাশ",
+    50: "পঞ্চাশ",
+    51: "একান্ন",
+    52: "বাহান্ন",
+    53: "তেপ্পান্ন",
+    54: "চুয়ান্ন",
+    55: "পঁচান্ন",
+    56: "ছাপ্পান্ন",
+    57: "সাতান্ন",
+    58: "আটান্ন",
+    59: "ঊনষাট",
+    60: "ষাট",
+    61: "একষট্টি",
+    62: "বাষট্টি",
+    63: "তেষট্টি",
+    64: "চৌষট্টি",
+    65: "পঁয়ষট্টি",
+    66: "ছেষট্টি",
+    67: "সাতষট্টি",
+    68: "আটষট্টি",
+    69: "ঊনসত্তর",
+    70: "সত্তর",
+    71: "একাত্তর",
+    72: "বাহাত্তর",
+    73: "তেহাত্তর",
+    74: "চুয়াত্তর",
+    75: "পঁচাত্তর",
+    76: "ছিয়াত্তর",
+    77: "সাতাত্তর",
+    78: "আটাত্তর",
+    79: "ঊনআশি",
+    80: "আশি",
+    81: "একাশি",
+    82: "বিরাশি",
+    83: "তিরাশি",
+    84: "চুরাশি",
+    85: "পঁচাশি",
+    86: "ছিয়াশি",
+    87: "সাতাশি",
+    88: "আটাশি",
+    89: "ঊননব্বই",
+    90: "নব্বই",
+    91: "একানব্বই",
+    92: "বিরানব্বই",
+    93: "তিরানব্বই",
+    94: "চুরানব্বই",
+    95: "পঁচানব্বই",
+    96: "ছিয়ানব্বই",
+    97: "সাতানব্বই",
+    98: "আটানব্বই",
+    99: "নিরানব্বই"
+};
+
+let currentLang = 'en';
+let outputLanguage = 'en';
+
+// DOM Elements
+const elements = {
+    numberInput: document.getElementById('numberInput'),
+    spellingResult: document.getElementById('spellingResult'),
+    errorMessage: document.getElementById('errorMessage'),
+    loadingSpinner: document.getElementById('loadingSpinner'),
+    inputNumber: document.getElementById('inputNumber'),
+    englishDigits: document.getElementById('englishDigits'),
+    banglaDigits: document.getElementById('banglaDigits'),
+    numberLength: document.getElementById('numberLength')
+};
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    // Set current year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    
+    // Set up input with validation
+    elements.numberInput.addEventListener('input', validateInput);
+    
+    // Set up example value
+    elements.numberInput.value = "123456789";
+    
+    // Auto-calculate for demonstration
+    setTimeout(() => spellNumber(), 100);
+    
+    // Set up Enter key support
+    elements.numberInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            spellNumber();
+        }
+    });
+});
+
+function validateInput(e) {
+    // Allow digits in both English and Bangla
+    const input = e.target.value;
+    const lastChar = input.slice(-1);
+    
+    // Check if last character is valid (English or Bangla digit)
+    const englishDigits = '0123456789';
+    const banglaDigits = '০১২৩৪৫৬৭৮৯';
+    
+    if (lastChar && !englishDigits.includes(lastChar) && !banglaDigits.includes(lastChar)) {
+        // Remove invalid character
+        e.target.value = input.slice(0, -1);
+    }
+}
+
+function setOutputLanguage(lang) {
+    outputLanguage = lang;
+    
+    // Update radio buttons
+    document.getElementById('langEnglish').checked = lang === 'en';
+    document.getElementById('langBangla').checked = lang === 'bn';
+    
+    // Update toggle items
+    document.querySelectorAll('.toggle-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    
+    document.querySelectorAll('.toggle-item input:checked').forEach(input => {
+        input.closest('.toggle-item').classList.add('active');
+    });
+    
+    // Translate UI
+    updateUI();
+    
+    // Recalculate if there's a number
+    if (elements.numberInput.value) {
+        spellNumber();
+    }
+}
+
+function updateUI() {
+    const t = translations[currentLang];
+    document.getElementById('appTitle').textContent = t.appTitle;
+    document.getElementById('appSubtitle').textContent = t.appSubtitle;
+    document.getElementById('numberInputLabel').textContent = t.numberInputLabel;
+    document.getElementById('spellBtn').textContent = t.spellBtn;
+    document.getElementById('languageOptions').textContent = t.languageOptions;
+    document.getElementById('numberInfo').textContent = t.numberInfo;
+    document.getElementById('inputLabel').textContent = t.inputLabel;
+    document.getElementById('englishLabel').textContent = t.englishLabel;
+    document.getElementById('banglaLabel').textContent = t.banglaLabel;
+    document.getElementById('lengthLabel').textContent = t.lengthLabel;
+    document.getElementById('instructionText').textContent = t.instructionText;
+    
+    // Update placeholder
+    elements.numberInput.placeholder = currentLang === 'en' ? "12345 or ১২৩৪৫" : "১২৩৪৫ or 12345";
+}
+
+function convertDigits(numberStr, fromLang, toLang) {
+    if (fromLang === toLang) return numberStr;
+    
+    const fromDigits = translations[fromLang].digits;
+    const toDigits = translations[toLang].digits;
+    const digitMap = {};
+    
+    fromDigits.forEach((digit, index) => {
+        digitMap[digit] = toDigits[index];
+    });
+    
+    return numberStr.split('').map(char => digitMap[char] || char).join('');
+}
+
+function updateFontSize(size) {
+    document.documentElement.style.setProperty('--fontSize', size + 'px');
+    document.getElementById('fontSizeValue').textContent = size;
+}
+
+function spellNumber() {
+    const input = elements.numberInput.value.trim();
+    
+    // Validation
+    if (!input) {
+        showError("Please enter a number");
+        return;
+    }
+    
+    if (input.length > 30) {
+        showError("Number is too large (max 30 digits)");
+        return;
+    }
+    
+    // Show loading
+    elements.loadingSpinner.classList.add('spinning');
+    elements.errorMessage.style.display = 'none';
+    
+    // Use setTimeout to allow UI to update
+    setTimeout(() => {
+        try {
+            processNumber(input);
+            elements.loadingSpinner.classList.remove('spinning');
+        } catch (error) {
+            showError("Error processing number: " + error.message);
+            elements.loadingSpinner.classList.remove('spinning');
+        }
+    }, 50);
+}
+
+function processNumber(input) {
+    // Detect input language (check if it contains Bangla digits)
+    const banglaDigits = '০১২৩৪৫৬৭৮৯';
+    const hasBanglaDigits = input.split('').some(char => banglaDigits.includes(char));
+    
+    // Convert to English digits for processing
+    let englishNumber = input;
+    if (hasBanglaDigits) {
+        englishNumber = convertDigits(input, 'bn', 'en');
+    }
+    
+    // Validate it's a valid number
+    if (!/^\d+$/.test(englishNumber)) {
+        showError("Invalid number format");
+        return;
+    }
+    
+    // Convert to BigInt to handle large numbers
+    const numberBigInt = BigInt(englishNumber);
+    const numberStr = englishNumber;
+    
+    // Convert to Bangla digits for display
+    const banglaNumber = convertDigits(numberStr, 'en', 'bn');
+    
+    // Update info display
+    elements.inputNumber.textContent = input;
+    elements.englishDigits.textContent = numberStr;
+    elements.banglaDigits.textContent = banglaNumber;
+    elements.numberLength.textContent = numberStr.length + " digits";
+    
+    // Spell the number
+    const spelling = spellOutNumber(numberStr, outputLanguage);
+    
+    // Display result
+    displaySpelling(spelling, outputLanguage, input, englishNumber);
+}
+
+function displaySpelling(spelling, lang, originalInput, englishNumber) {
+    const container = elements.spellingResult;
+    container.innerHTML = '';
+    
+    // Show original number
+    const originalDiv = document.createElement('div');
+    originalDiv.className = 'original-number';
+    originalDiv.textContent = lang === 'en' ? 
+        `Original: ${originalInput}` : 
+        `মূল সংখ্যা: ${originalInput}`;
+    container.appendChild(originalDiv);
+    
+    // Show English digits if input was in Bangla
+    if (originalInput !== englishNumber) {
+        const englishDiv = document.createElement('div');
+        englishDiv.className = 'original-number';
+        englishDiv.textContent = lang === 'en' ? 
+            `In English digits: ${englishNumber}` : 
+            `ইংরেজি অঙ্কে: ${englishNumber}`;
+        container.appendChild(englishDiv);
+    }
+    
+    // Add divider
+    const divider = document.createElement('div');
+    divider.style.height = '1px';
+    divider.style.background = 'var(--border)';
+    divider.style.margin = '20px 0';
+    container.appendChild(divider);
+    
+    // Show spelling
+    const resultDiv = document.createElement('div');
+    resultDiv.className = `spelling-result ${lang === 'bn' ? 'bangla' : ''}`;
+    resultDiv.textContent = spelling;
+    container.appendChild(resultDiv);
+    
+    // Add language indicator
+    const langDiv = document.createElement('div');
+    langDiv.className = 'language-display';
+    langDiv.style.marginTop = '20px';
+    langDiv.innerHTML = lang === 'en' ? 
+        'Spelled in: <span>English</span>' : 
+        'বানান হয়েছে: <span>বাংলা</span>';
+    container.appendChild(langDiv);
+}
+
+function spellOutNumber(num, lang) {
+    // Handle zero
+    if (num === '0') {
+        return lang === 'en' ? 'zero' : 'শূন্য';
+    }
+    
+    // Remove leading zeros
+    num = num.replace(/^0+/, '');
+    if (num === '') num = '0';
+    
+    if (lang === 'en') {
+        // English spelling logic
+        const t = translations.en;
+        const groups = [];
+        
+        // Split into groups of 3 digits
+        for (let i = num.length; i > 0; i -= 3) {
+            const start = Math.max(0, i - 3);
+            groups.unshift(num.slice(start, i));
+        }
+        
+        const spelledGroups = groups.map((group, index) => {
+            const groupNum = parseInt(group);
+            if (groupNum === 0) return '';
+            
+            const scaleIndex = groups.length - index - 1;
+            const scale = t.scales[scaleIndex] || '';
+            
+            let groupWords = '';
+            
+            if (groupNum >= 100) {
+                const hundreds = Math.floor(groupNum / 100);
+                groupWords += t.units[hundreds] + ' hundred';
+                const remainder = groupNum % 100;
+                if (remainder > 0) {
+                    groupWords += ' and ';
+                    if (remainder < 10) {
+                        groupWords += t.units[remainder];
+                    } else if (remainder < 20) {
+                        groupWords += t.teens[remainder - 10];
+                    } else {
+                        const tensDigit = Math.floor(remainder / 10);
+                        const onesDigit = remainder % 10;
+                        groupWords += t.tens[tensDigit];
+                        if (onesDigit > 0) {
+                            groupWords += '-' + t.units[onesDigit];
+                        }
+                    }
+                }
+            } else if (groupNum >= 10) {
+                if (groupNum < 20) {
+                    groupWords = t.teens[groupNum - 10];
+                } else {
+                    const tensDigit = Math.floor(groupNum / 10);
+                    const onesDigit = groupNum % 10;
+                    groupWords = t.tens[tensDigit];
+                    if (onesDigit > 0) {
+                        groupWords += '-' + t.units[onesDigit];
+                    }
+                }
+            } else {
+                groupWords = t.units[groupNum];
+            }
+            
+            if (scale) {
+                groupWords += ' ' + scale;
+            }
+            
+            return groupWords;
+        }).filter(words => words !== '');
+        
+        return spelledGroups.join(', ');
+    } else {
+        // Bangla spelling logic
+        return spellBanglaNumber(num);
+    }
+}
+
+function spellBanglaNumber(num) {
+    // Handle zero
+    if (num === '0') return 'শূন্য';
+    
+    // Remove leading zeros
+    num = num.replace(/^0+/, '');
+    if (num === '') return 'শূন্য';
+    
+    const numInt = BigInt(num);
+    
+    // For numbers 1-99, use the dictionary directly
+    if (numInt < 100n) {
+        return banglaNumbers[Number(num)];
+    }
+    
+    // For larger numbers, use Bangla numbering system
+    // Bangla system: groups of 2 digits except the last 3 digits
+    let temp = num;
+    const groups = [];
+    
+    // Get last 3 digits first
+    if (temp.length > 3) {
+        groups.unshift(temp.slice(-3));
+        temp = temp.slice(0, -3);
+    } else {
+        groups.unshift(temp);
+        temp = '';
+    }
+    
+    // Then groups of 2 digits
+    while (temp.length > 0) {
+        if (temp.length >= 2) {
+            groups.unshift(temp.slice(-2));
+            temp = temp.slice(0, -2);
+        } else {
+            groups.unshift(temp);
+            temp = '';
+        }
+    }
+    
+    // Bangla scales
+    const banglaScales = ["", "হাজার", "লক্ষ", "কোটি", "শত কোটি", "হাজার কোটি", "লক্ষ কোটি", "কোটি কোটি"];
+    
+    const spelledGroups = groups.map((group, index) => {
+        const groupNum = parseInt(group);
+        if (groupNum === 0) return '';
+        
+        const scaleIndex = groups.length - index - 1;
+        const scale = banglaScales[scaleIndex] || '';
+        
+        let groupWords = '';
+        
+        if (groupNum < 100) {
+            groupWords = banglaNumbers[groupNum];
+        } else {
+            // 3-digit group (only possible for first group)
+            const hundreds = Math.floor(groupNum / 100);
+            const remainder = groupNum % 100;
+            groupWords = banglaNumbers[hundreds] + ' শত';
+            if (remainder > 0) {
+                groupWords += ' ' + banglaNumbers[remainder];
+            }
+        }
+        
+        if (scale && groupWords) {
+            groupWords += ' ' + scale;
+        }
+        
+        return groupWords;
+    }).filter(words => words !== '');
+    
+    return spelledGroups.join(' ');
+}
+
+function showError(message) {
+    elements.errorMessage.textContent = message;
+    elements.errorMessage.style.display = 'block';
+    elements.loadingSpinner.classList.remove('spinning');
+}
+</script>
+</body>
+</html>
