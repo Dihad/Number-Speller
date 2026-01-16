@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -506,7 +507,7 @@ const translations = {
         units: ["", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়"],
         teens: ["দশ", "এগারো", "বারো", "তেরো", "চৌদ্দ", "পনেরো", "ষোল", "সতেরো", "আঠারো", "উনিশ"],
         tens: ["", "", "বিশ", "ত্রিশ", "চল্লিশ", "পঞ্চাশ", "ষাট", "সত্তর", "আশি", "নব্বই"],
-        scales: ["", "হাজার", "লক্ষ", "কোটি", "শত কোটি", "হাজার কোটি", "লক্ষ কোটি", "কোটি কোটি"]
+        scales: ["", "হাজার", "লক্ষ", "কোটি", "আরব", "খারব", "নিল", "পদ্ম", "শঙ্খ"]
     }
 };
 
@@ -926,70 +927,68 @@ function spellBanglaNumber(num) {
     num = num.replace(/^0+/, '');
     if (num === '') return 'শূন্য';
     
-    const numInt = BigInt(num);
+    let numInt = BigInt(num);
     
     // For numbers 1-99, use the dictionary directly
     if (numInt < 100n) {
         return banglaNumbers[Number(num)];
     }
     
-    // For larger numbers, use Bangla numbering system
-    // Bangla system: groups of 2 digits except the last 3 digits
-    let temp = num;
-    const groups = [];
+    // Bangla numbering system using Indian numbering
+    // 1,00,00,000 = 1 crore (কোটি)
+    // 1,00,000 = 1 lakh (লক্ষ)
+    // 1,000 = 1 thousand (হাজার)
+    // 100 = 1 hundred (শত)
     
-    // Get last 3 digits first
-    if (temp.length > 3) {
-        groups.unshift(temp.slice(-3));
-        temp = temp.slice(0, -3);
-    } else {
-        groups.unshift(temp);
-        temp = '';
-    }
+    let result = '';
     
-    // Then groups of 2 digits
-    while (temp.length > 0) {
-        if (temp.length >= 2) {
-            groups.unshift(temp.slice(-2));
-            temp = temp.slice(0, -2);
-        } else {
-            groups.unshift(temp);
-            temp = '';
+    // Handle crore (কোটি) - 1,00,00,000
+    if (numInt >= 10000000n) {
+        const crore = numInt / 10000000n;
+        numInt = numInt % 10000000n;
+        
+        if (crore > 0n) {
+            result += spellBanglaNumber(crore.toString()) + ' কোটি ';
         }
     }
     
-    // Bangla scales
-    const banglaScales = ["", "হাজার", "লক্ষ", "কোটি", "শত কোটি", "হাজার কোটি", "লক্ষ কোটি", "কোটি কোটি"];
-    
-    const spelledGroups = groups.map((group, index) => {
-        const groupNum = parseInt(group);
-        if (groupNum === 0) return '';
+    // Handle lakh (লক্ষ) - 1,00,000
+    if (numInt >= 100000n) {
+        const lakh = numInt / 100000n;
+        numInt = numInt % 100000n;
         
-        const scaleIndex = groups.length - index - 1;
-        const scale = banglaScales[scaleIndex] || '';
-        
-        let groupWords = '';
-        
-        if (groupNum < 100) {
-            groupWords = banglaNumbers[groupNum];
-        } else {
-            // 3-digit group (only possible for first group)
-            const hundreds = Math.floor(groupNum / 100);
-            const remainder = groupNum % 100;
-            groupWords = banglaNumbers[hundreds] + ' শত';
-            if (remainder > 0) {
-                groupWords += ' ' + banglaNumbers[remainder];
-            }
+        if (lakh > 0n) {
+            result += spellBanglaNumber(lakh.toString()) + ' লক্ষ ';
         }
-        
-        if (scale && groupWords) {
-            groupWords += ' ' + scale;
-        }
-        
-        return groupWords;
-    }).filter(words => words !== '');
+    }
     
-    return spelledGroups.join(' ');
+    // Handle thousand (হাজার) - 1,000
+    if (numInt >= 1000n) {
+        const thousand = numInt / 1000n;
+        numInt = numInt % 1000n;
+        
+        if (thousand > 0n) {
+            result += spellBanglaNumber(thousand.toString()) + ' হাজার ';
+        }
+    }
+    
+    // Handle hundred (শত) - 100
+    if (numInt >= 100n) {
+        const hundred = numInt / 100n;
+        numInt = numInt % 100n;
+        
+        if (hundred > 0n) {
+            result += banglaNumbers[Number(hundred)] + ' শত ';
+        }
+    }
+    
+    // Handle remaining (1-99)
+    if (numInt > 0n) {
+        result += banglaNumbers[Number(numInt)];
+    }
+    
+    // Clean up extra spaces
+    return result.trim().replace(/\s+/g, ' ');
 }
 
 function showError(message) {
